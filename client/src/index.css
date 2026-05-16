@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply box-border; }
+  body {
+    @apply bg-gray-950 text-gray-100 font-sans;
+    @apply antialiased;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-gray-600; }
+}
+
+@layer base {
+  :root.theme-light body {
+    @apply bg-gray-50 text-gray-900;
+  }
+  :root.theme-light ::-webkit-scrollbar-thumb { @apply bg-gray-300; }
+  :root.theme-light ::-webkit-scrollbar-thumb:hover { @apply bg-gray-400; }
+}
+
+@layer components {
+  .card {
+    @apply bg-gray-900 border border-gray-800 rounded-2xl;
+  }
+  .card-header {
+    @apply px-5 py-3.5 border-b border-gray-800/60 flex items-center justify-between;
+  }
+  .card-body {
+    @apply p-5;
+  }
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-600 active:bg-brand-700;
+    @apply text-white font-medium rounded-xl px-4 py-2.5;
+    @apply transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply text-gray-400 hover:text-gray-200 hover:bg-gray-800;
+    @apply rounded-lg px-3 py-2 transition-all duration-150;
+  }
+  .input-field {
+    @apply bg-gray-900 border border-gray-800 rounded-xl px-4 py-2.5;
+    @apply text-gray-100 placeholder-gray-500 text-sm;
+    @apply focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500/50;
+    @apply transition-all duration-150 w-full;
+  }
+  .message-bubble-own {
+    @apply bg-brand-600 text-white rounded-2xl rounded-br-sm;
+  }
+  .message-bubble-other {
+    @apply bg-gray-800 text-gray-100 rounded-2xl rounded-bl-sm;
+  }
+  .online-dot {
+    @apply w-2.5 h-2.5 bg-brand-400 rounded-full border-2 border-gray-900;
+  }
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer;
+    @apply hover:bg-gray-800/70 transition-all duration-150;
+  }
+  .sidebar-item.active {
+    @apply bg-gray-800 text-white;
+  }
+}
+
+@layer components {
+  :root.theme-light .card {
+    @apply bg-white border-gray-200;
+  }
+  :root.theme-light .card-header {
+    @apply border-gray-200;
+  }
+  :root.theme-light .btn-ghost {
+    @apply text-gray-600 hover:text-gray-900 hover:bg-gray-200;
+  }
+  :root.theme-light .input-field {
+    @apply bg-white border-gray-200 text-gray-900 placeholder-gray-400;
+    @apply focus:ring-brand-500/20 focus:border-brand-500/50;
+  }
+  :root.theme-light .message-bubble-other {
+    @apply bg-gray-100 text-gray-900;
+  }
+  :root.theme-light .online-dot {
+    @apply border-white;
+  }
+  :root.theme-light .sidebar-item.active {
+    @apply bg-gray-200 text-gray-900;
+  }
+}
